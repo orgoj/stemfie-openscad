@@ -21,10 +21,10 @@
 connector_type = "I"; // [I: Rovná (I), L_FLAT: Plochá rohová (L), T_FLAT: Plochá (T), X_FLAT: Plochá křížová (X), L_CORNER: Vnitřní rohová 3D (L), PLATE: Plát / Bočnice (PLATE)]
 
 // Počet otvorů v hlavní ose X
-holes_x = 2; // [1:1:10]
+holes_x = 2; // [1:1:100]
 
 // Počet otvorů v ose Y (pro L, T, X, vnitřní roh a plát)
-holes_y = 2; // [1:1:10]
+holes_y = 2; // [1:1:100]
 
 // Pozice odbočky pro T-spojku (index otvoru 0..holes_x-1, -1 = automaticky střed)
 t_branch_index = -1; // [-1:1:10]
