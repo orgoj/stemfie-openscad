@@ -67,8 +67,11 @@ z_nut_recess = false;
 
 /* [Částečné Stemfie otvory z vnějších stran (pro krycí pláty)] */
 
-// Vytvořit částečné Stemfie otvory (Ø 7.0 mm) na volných vnějších stěnách středového uzlu
+// Vytvořit částečné Stemfie otvory (Ø 7.0 mm) v kompletním rastru BU přes celý uzel i ramena (včetně místa pro klíč)
 outer_stemfie_holes = false;
+
+// Přidat Stemfie otvory na ramenech i shora (+Z) a zdola (-Z) pro horní/spodní krycí pláty
+outer_stemfie_holes_tb = true;
 
 // Hloubka částečného Stemfie otvoru (mm, 2.75 mm = bezpečná hloubka pro 2.5mm piny ze stemfie-connector)
 outer_hole_depth = 2.75; // [1.5:0.05:3.5]
@@ -323,8 +326,9 @@ module rod_connector() {
       }
     }
 
-    // Částečné Stemfie otvory z volných vnějších stěn středového uzlu
+    // Částečné Stemfie otvory v kompletním rastru BU přes celý střed i všechna ramena
     if (outer_stemfie_holes) {
+      // Středový uzel (0, 0) - volné boční stěny
       if (!has_nx)
         translate([-BU / 2 - epsilon, 0, BU / 2])
           rotate([0, 90, 0])
@@ -341,7 +345,35 @@ module rod_connector() {
         translate([0, BU / 2 + epsilon, BU / 2])
           rotate([90, 0, 0])
             outer_stemfie_hole_cut();
+
+      // Všechny voxely ramen v rastru i * BU (včetně pozice s výřezem pro matici/klíč)
+      for (i = [1 : arm_length_bu]) {
+        if (has_px) arm_stemfie_holes_x(i * BU);
+        if (has_nx) rotate([0, 0, 180]) arm_stemfie_holes_x(i * BU);
+        if (has_py) rotate([0, 0, 90])  arm_stemfie_holes_x(i * BU);
+        if (has_ny) rotate([0, 0, -90]) arm_stemfie_holes_x(i * BU);
+      }
     }
+  }
+}
+
+// Stemfie otvory na jednom BU voxelu ramene +X na pozici [cx, 0, BU/2]
+module arm_stemfie_holes_x(cx) {
+  // Boční stěny (-Y a +Y)
+  translate([cx, -BU / 2 - epsilon, BU / 2])
+    rotate([-90, 0, 0])
+      outer_stemfie_hole_cut();
+  translate([cx, BU / 2 + epsilon, BU / 2])
+    rotate([90, 0, 0])
+      outer_stemfie_hole_cut();
+
+  // Horní (+Z) a spodní (-Z) stěna
+  if (outer_stemfie_holes_tb) {
+    translate([cx, 0, BU + epsilon])
+      rotate([180, 0, 0])
+        outer_stemfie_hole_cut();
+    translate([cx, 0, -epsilon])
+      outer_stemfie_hole_cut();
   }
 }
 
