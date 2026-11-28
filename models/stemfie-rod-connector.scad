@@ -36,8 +36,17 @@ rod_clearance = 0.4; // [0.1:0.05:1.0]
 // Vůle šestihranu matice přes plochy (mm, přičítá se k rozměru klíče)
 nut_af_clearance = 0.3; // [0.1:0.05:0.8]
 
-// Vůle tloušťky matice / šířky drážky pro klíč (mm)
-nut_h_clearance = 1.0; // [0.4:0.1:3.0]
+// Vůle tloušťky matice pro režim CAPTIVE (mm)
+nut_h_clearance = 0.6; // [0.2:0.1:2.0]
+
+// Zvětšení šířky výřezu pro klíč podél osy tyče v režimu WRENCH (mm)
+wrench_extra_width = 2.5; // [0.0:0.5:10.0]
+
+// Minimální tloušťka stěny nad/pod výřezem pro klíč v režimu WRENCH (mm, menší = vyšší výřez)
+wrench_min_wall = 0.8; // [0.4:0.1:2.5]
+
+// Otevřít výřez pro klíč i směrem nahoru (+Z) pro snazší nasazení a otáčení klíče
+wrench_open_top = false;
 
 /* [Středicí čepy a osa Z] */
 
@@ -113,10 +122,12 @@ boss_d     = 2 * HoleRadius - boss_clearance;
 
 // Pro režim WRENCH musí mít kruhová kapsa průměr větší než rohy matice (nut_peak_d),
 // aby se matice dala volně otáčet klíčem z boku
-wrench_bore_d = min(BU - 1.2, nut_peak_d + 0.8);
+wrench_bore_d = max(nut_peak_d + 0.8, BU - 2 * wrench_min_wall);
+wrench_slot_w = nut_h + wrench_extra_width;
 
 assert(nut_af < BU - 1.2, "Matice je prilis siroka pro 12.5mm profil Stemfie!");
 assert(nut_peak_d < BU + 0.5, "Spicka sestihranu matice presahuje vysku profilu!");
+assert(wrench_slot_w <= arm_length_bu * BU - 3.0, "Vyrez pro klic je prilis siroky pro delku ramene (zvys arm_length_bu)!");
 
 // Aktivní ramena a Z čepy podle zvoleného typu
 has_px = (connector_type == "3D_CORNER" || connector_type == "3D_T_FLOOR" ||
@@ -174,9 +185,13 @@ module nut_pocket_side_x(arm_center_x, side_dir = -1) {
     if (nut_slot_mode == "WRENCH") {
       // Válcový prostor, ve kterém se matice může volně otáčet klíčem + boční průchod ven
       rotate([0, 90, 0])
-        cylinder(d = wrench_bore_d, h = nut_h, center = true);
+        cylinder(d = wrench_bore_d, h = wrench_slot_w, center = true);
       translate([0, side_dir * (BU / 4 + epsilon), 0])
-        cube([nut_h, BU / 2 + 2 * epsilon, wrench_bore_d], center = true);
+        cube([wrench_slot_w, BU / 2 + 2 * epsilon, wrench_bore_d], center = true);
+      if (wrench_open_top) {
+        translate([0, side_dir * (BU / 4 + epsilon) * 0.5, BU / 4 + epsilon])
+          cube([wrench_slot_w, BU / 2 + BU / 2 + 2 * epsilon, BU / 2 + 2 * epsilon], center = true);
+      }
     } else {
       // Těsný šestihran otevírající se do boku pro zasunutí matice
       rotate([0, 90, 0])
