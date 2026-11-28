@@ -1,0 +1,69 @@
+{
+    "fileFormatVersion": "1",
+    "parameterSets": {
+        "3D_CORNER-M5": {
+            "connector_type": "3D_CORNER",
+            "rod_size": "M5",
+            "z_through_hole": "true",
+            "z_nut_recess": "true",
+            "arm_centering_boss": "true"
+        },
+        "3D_T_FLOOR-M5": {
+            "connector_type": "3D_T_FLOOR",
+            "rod_size": "M5",
+            "z_through_hole": "true",
+            "z_nut_recess": "false",
+            "arm_centering_boss": "true"
+        },
+        "3D_5WAY-M5": {
+            "connector_type": "3D_5WAY",
+            "rod_size": "M5",
+            "z_through_hole": "true",
+            "z_nut_recess": "false",
+            "arm_centering_boss": "true"
+        },
+        "3D_6WAY-M5": {
+            "connector_type": "3D_6WAY",
+            "rod_size": "M5",
+            "z_through_hole": "true",
+            "z_nut_recess": "false",
+            "arm_centering_boss": "true"
+        },
+        "L_FLAT-M5": {
+            "connector_type": "L_FLAT",
+            "rod_size": "M5",
+            "z_through_hole": "false",
+            "arm_centering_boss": "true"
+        },
+        "T_FLAT-M5": {
+            "connector_type": "T_FLAT",
+            "rod_size": "M5",
+            "z_through_hole": "false",
+            "arm_centering_boss": "true"
+        },
+        "X_FLAT-M5": {
+            "connector_type": "X_FLAT",
+            "rod_size": "M5",
+            "z_through_hole": "false",
+            "arm_centering_boss": "true"
+        },
+        "I_STRAIGHT-M5": {
+            "connector_type": "I_STRAIGHT",
+            "rod_size": "M5",
+            "z_through_hole": "false",
+            "arm_centering_boss": "true"
+        },
+        "BUSHING-M5-1BU": {
+            "connector_type": "BUSHING",
+            "rod_size": "M5",
+            "bushing_length_bu": "1",
+            "bushing_od": "6.8"
+        },
+        "BUSHING-M5-2BU": {
+            "connector_type": "BUSHING",
+            "rod_size": "M5",
+            "bushing_length_bu": "2",
+            "bushing_od": "6.8"
+        }
+    }
+}
