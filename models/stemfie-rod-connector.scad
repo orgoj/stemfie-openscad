@@ -250,7 +250,7 @@ module outer_stemfie_hole_cut() {
   }
 }
 
-// Boční zpevňovací kostka 1x1x1 BU (v rastru Stemfie, se svislým Ø 7 mm otvorem)
+// Boční zpevňovací kostka 1x1x1 BU (v rastru Stemfie, se sraženými Ø 7 mm otvory ve všech osách)
 module side_reinforce_block(cx, cy) {
   difference() {
     translate([cx - BU / 2, cy - BU / 2, 0])
@@ -263,6 +263,27 @@ module side_reinforce_block(cx, cy) {
     translate([cx, cy, BU / 2])
       rotate([0, 90, 0])
         cylinder(r = HoleRadius, h = BU + 2 * epsilon, center = true);
+
+    if (outer_hole_chamfer > 0) {
+      // Sražení všech 6 ústí otvorů stejně jako u obvodových Stemfie děr
+      translate([cx, cy, -epsilon])
+        cylinder(r1 = HoleRadius + outer_hole_chamfer, r2 = HoleRadius, h = outer_hole_chamfer + epsilon);
+      translate([cx, cy, BU + epsilon])
+        rotate([180, 0, 0])
+          cylinder(r1 = HoleRadius + outer_hole_chamfer, r2 = HoleRadius, h = outer_hole_chamfer + epsilon);
+      translate([cx - BU / 2 - epsilon, cy, BU / 2])
+        rotate([0, 90, 0])
+          cylinder(r1 = HoleRadius + outer_hole_chamfer, r2 = HoleRadius, h = outer_hole_chamfer + epsilon);
+      translate([cx + BU / 2 + epsilon, cy, BU / 2])
+        rotate([0, -90, 0])
+          cylinder(r1 = HoleRadius + outer_hole_chamfer, r2 = HoleRadius, h = outer_hole_chamfer + epsilon);
+      translate([cx, cy - BU / 2 - epsilon, BU / 2])
+        rotate([-90, 0, 0])
+          cylinder(r1 = HoleRadius + outer_hole_chamfer, r2 = HoleRadius, h = outer_hole_chamfer + epsilon);
+      translate([cx, cy + BU / 2 + epsilon, BU / 2])
+        rotate([90, 0, 0])
+          cylinder(r1 = HoleRadius + outer_hole_chamfer, r2 = HoleRadius, h = outer_hole_chamfer + epsilon);
+    }
   }
 }
 

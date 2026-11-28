@@ -2,68 +2,98 @@
     "fileFormatVersion": "1",
     "parameterSets": {
         "3D_CORNER-M5": {
+            "arm_centering_boss": "true",
             "connector_type": "3D_CORNER",
             "rod_size": "M5",
-            "z_through_hole": "true",
             "z_nut_recess": "true",
-            "arm_centering_boss": "true"
+            "z_through_hole": "true"
         },
         "3D_T_FLOOR-M5": {
+            "arm_centering_boss": "true",
             "connector_type": "3D_T_FLOOR",
             "rod_size": "M5",
-            "z_through_hole": "true",
             "z_nut_recess": "false",
-            "arm_centering_boss": "true"
+            "z_through_hole": "true"
         },
         "3D_5WAY-M5": {
+            "arm_centering_boss": "true",
             "connector_type": "3D_5WAY",
             "rod_size": "M5",
-            "z_through_hole": "true",
             "z_nut_recess": "false",
-            "arm_centering_boss": "true"
+            "z_through_hole": "true"
         },
         "3D_6WAY-M5": {
+            "arm_centering_boss": "true",
             "connector_type": "3D_6WAY",
             "rod_size": "M5",
-            "z_through_hole": "true",
             "z_nut_recess": "false",
-            "arm_centering_boss": "true"
+            "z_through_hole": "true"
         },
         "L_FLAT-M5": {
+            "arm_centering_boss": "true",
             "connector_type": "L_FLAT",
             "rod_size": "M5",
-            "z_through_hole": "false",
-            "arm_centering_boss": "true"
+            "z_through_hole": "false"
         },
         "T_FLAT-M5": {
+            "arm_centering_boss": "true",
             "connector_type": "T_FLAT",
             "rod_size": "M5",
-            "z_through_hole": "false",
-            "arm_centering_boss": "true"
+            "z_through_hole": "false"
         },
         "X_FLAT-M5": {
+            "arm_centering_boss": "true",
             "connector_type": "X_FLAT",
             "rod_size": "M5",
-            "z_through_hole": "false",
-            "arm_centering_boss": "true"
+            "z_through_hole": "false"
         },
         "I_STRAIGHT-M5": {
+            "arm_centering_boss": "true",
             "connector_type": "I_STRAIGHT",
             "rod_size": "M5",
-            "z_through_hole": "false",
-            "arm_centering_boss": "true"
+            "z_through_hole": "false"
         },
         "BUSHING-M5-1BU": {
-            "connector_type": "BUSHING",
-            "rod_size": "M5",
             "bushing_length_bu": "1",
-            "bushing_od": "6.8"
+            "bushing_od": "6.8",
+            "connector_type": "BUSHING",
+            "rod_size": "M5"
         },
         "BUSHING-M5-2BU": {
-            "connector_type": "BUSHING",
-            "rod_size": "M5",
             "bushing_length_bu": "2",
-            "bushing_od": "6.8"
+            "bushing_od": "6.8",
+            "connector_type": "BUSHING",
+            "rod_size": "M5"
+        },
+        "New set 1": {
+            "BU": "12.5",
+            "HoleRadius": "3.5",
+            "arm_centering_boss": "true",
+            "arm_length_bu": "1",
+            "boss_clearance": "0.20000000000000001",
+            "boss_length": "2",
+            "bushing_length_bu": "1",
+            "bushing_od": "6.7999999999999998",
+            "connector_type": "3D_CORNER",
+            "custom_arm_nx": "true",
+            "custom_arm_ny": "false",
+            "custom_arm_px": "true",
+            "custom_arm_py": "true",
+            "cutaway_view": "false",
+            "epsilon": "0.01",
+            "inner_corner_block": "true",
+            "nut_af_clearance": "0.29999999999999999",
+            "nut_h_clearance": "0.60000000000000009",
+            "nut_slot_mode": "WRENCH",
+            "outer_hole_depth": "2.5",
+            "outer_stemfie_holes": "true",
+            "preview_fn": "24",
+            "render_fn": "64",
+            "rod_clearance": "0.40000000000000002",
+            "rod_size": "M4",
+            "wrench_open_top": "true",
+            "z_nut_recess": "false",
+            "z_through_hole": "true"
         }
     }
 }
