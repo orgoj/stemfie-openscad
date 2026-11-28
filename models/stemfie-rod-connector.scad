@@ -65,6 +65,17 @@ z_through_hole = true;
 // Vyhloubit na spodní straně (-Z) středu kapsu pro Z matici (pouze když není spodní Z čep)
 z_nut_recess = false;
 
+/* [Částečné Stemfie otvory z vnějších stran (pro krycí pláty)] */
+
+// Vytvořit částečné Stemfie otvory (Ø 7.0 mm) na volných vnějších stěnách středového uzlu
+outer_stemfie_holes = false;
+
+// Hloubka částečného Stemfie otvoru (mm, 2.75 mm = bezpečná hloubka pro 2.5mm piny ze stemfie-connector)
+outer_hole_depth = 2.75; // [1.5:0.05:3.5]
+
+// Vnější sražení hrany Stemfie otvoru pro snadné zasunutí pinu (mm)
+outer_hole_chamfer = 0.4; // [0.0:0.1:1.0]
+
 /* [Zpevnění ramen (volitelné)] */
 
 // Přidat 1×1 BU zpevňovací kostku do vnitřního rohu mezi ramena +X a +Y (se Stemfie Ø 7 mm otvory)
@@ -227,6 +238,15 @@ module arm_px_cut(arm_len, side_dir = -1) {
   nut_pocket_side_x(nut_x, side_dir);
 }
 
+// Částečný Stemfie otvor (Ø 7.0 mm) z vnější stěny do hloubky outer_hole_depth
+// Orientace: osa díry podél +X od x = 0 směrem dovnitř
+module outer_stemfie_hole_cut() {
+  cylinder(r = HoleRadius, h = outer_hole_depth + epsilon);
+  if (outer_hole_chamfer > 0) {
+    cylinder(r1 = HoleRadius + outer_hole_chamfer, r2 = HoleRadius, h = outer_hole_chamfer + epsilon);
+  }
+}
+
 // Boční zpevňovací kostka 1x1x1 BU (v rastru Stemfie, se svislým Ø 7 mm otvorem)
 module side_reinforce_block(cx, cy) {
   difference() {
@@ -301,6 +321,26 @@ module rod_connector() {
         translate([0, 0, -epsilon])
           hex_prism_z(nut_af, nut_h + epsilon);
       }
+    }
+
+    // Částečné Stemfie otvory z volných vnějších stěn středového uzlu
+    if (outer_stemfie_holes) {
+      if (!has_nx)
+        translate([-BU / 2 - epsilon, 0, BU / 2])
+          rotate([0, 90, 0])
+            outer_stemfie_hole_cut();
+      if (!has_px)
+        translate([BU / 2 + epsilon, 0, BU / 2])
+          rotate([0, -90, 0])
+            outer_stemfie_hole_cut();
+      if (!has_ny)
+        translate([0, -BU / 2 - epsilon, BU / 2])
+          rotate([-90, 0, 0])
+            outer_stemfie_hole_cut();
+      if (!has_py)
+        translate([0, BU / 2 + epsilon, BU / 2])
+          rotate([90, 0, 0])
+            outer_stemfie_hole_cut();
     }
   }
 }
